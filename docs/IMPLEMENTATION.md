@@ -40,6 +40,8 @@ Exit 2 = install succeeded but launch verification failed.
 - Default: interactive `sudo` for install phase when no NOPASSWD rule exists.
 - `--enable-passwordless-sudo` writes `/etc/sudoers.d/cursor-deb-updater` granting **only** the absolute path to `cursor-deb-updater` plus `env_keep` for `CURSOR_UPDATE_VERBOSE`.
 - Non-TTY without NOPASSWD: exit 1 with message to run from a terminal or enable passwordless sudo.
+- Helper resolution is anchored to the script path, never `$HOME`: sudo's `env_reset` replaces `HOME` with `/root`, so the root re-exec finds its libraries via `<prefix>/bin/cursor-deb-updater` → `<prefix>/share/cursor-deb-updater` (dev checkouts use `scripts/lib`; `CURSOR_DEB_UPDATER_LIB_DIR` overrides). No `env_keep HOME` rule is needed or wanted.
+- Install-phase events (`install ok/fail`, relaunch) are logged to the desktop user's `~/.config/cursor-deb-updater/updater.log`, resolved from the target user's home, not root's.
 
 ## Opt-in surfaces
 
@@ -67,5 +69,7 @@ Config (`~/.config/cursor-deb-updater/config`):
 ## Test mode
 
 `CURSOR_DEB_UPDATER_TEST_MODE=1` with stub `cursor` and mock `dpkg` on PATH powers `./scripts/ci-check.sh` without network or a real Cursor install.
+
+`scripts/test/test-root-lib-resolution.sh` covers the sudo re-exec case: installs the glue into a temp `<prefix>/{bin,share}` layout and runs `--verify-sudo` with `HOME` pointing at an empty home, asserting the path-anchored helper lookup succeeds (plus a control case that must fail).
 
 Apt path fixtures: `CURSOR_DEB_UPDATER_TEST_APT_REPO=1`, `CURSOR_DEB_UPDATER_TEST_APT_INSTALLED`, `CURSOR_DEB_UPDATER_TEST_APT_CANDIDATE`.

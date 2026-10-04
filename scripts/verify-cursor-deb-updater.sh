@@ -90,7 +90,10 @@ if [[ -f /etc/sudoers.d/cursor-deb-updater ]]; then
   [[ "${STRICT}" -eq 1 ]] && fail "unexpected sudoers without --strict waiver"
 fi
 if [[ -f "${CFG_DIR}/passwordless-sudo-installed" ]] || [[ -f /etc/sudoers.d/cursor-deb-updater ]]; then
-  if ! sudo -n "${BIN}/cursor-deb-updater" --verify-sudo >/dev/null 2>&1; then
+  _sudo_probe="$(sudo -n "${BIN}/cursor-deb-updater" --verify-sudo 2>&1 || true)"
+  if [[ "${_sudo_probe}" == *"lib helpers not found"* ]]; then
+    fail "root re-exec cannot find its helper libraries (sudo env_reset drops HOME). Re-run install-to-local.sh from a checkout with the path-anchored helper lookup."
+  elif [[ "${_sudo_probe}" != "" ]]; then
     warn "passwordless sudo does not cover ${BIN}/cursor-deb-updater (stale path?). Re-run: ${BIN}/setup-passwordless-sudo.sh"
   fi
 fi

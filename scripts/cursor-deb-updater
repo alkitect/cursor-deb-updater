@@ -5,11 +5,22 @@ set -euo pipefail
 SCRIPT_PATH="$(readlink -f "$0" 2>/dev/null || realpath "$0" 2>/dev/null || echo "$0")"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 CDU_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/cursor-deb-updater"
-if [[ -f "${SCRIPT_DIR}/lib/common.sh" ]]; then
-  CDU_LIB_DIR="${SCRIPT_DIR}/lib"
-elif [[ -f "${CDU_DATA_DIR}/common.sh" ]]; then
-  CDU_LIB_DIR="${CDU_DATA_DIR}"
-else
+# Sudo re-execs this script with env_reset, so HOME becomes /root and any
+# $HOME-based helper path breaks in the root install phase. Anchor the installed
+# layout to the script path instead: <prefix>/bin/cursor-deb-updater with
+# helpers in <prefix>/share/cursor-deb-updater.
+CDU_LIB_DIR=""
+for _cdu_libdir in \
+  "${CURSOR_DEB_UPDATER_LIB_DIR:-}" \
+  "${SCRIPT_DIR}/lib" \
+  "${CDU_DATA_DIR}" \
+  "$(dirname "$(dirname "$SCRIPT_PATH")")/share/cursor-deb-updater"; do
+  if [ -n "$_cdu_libdir" ] && [ -f "${_cdu_libdir}/common.sh" ]; then
+    CDU_LIB_DIR="$_cdu_libdir"
+    break
+  fi
+done
+if [ -z "$CDU_LIB_DIR" ]; then
   printf '[cursor-deb-updater] ERROR: lib helpers not found (re-run install-to-local.sh)\n' >&2
   exit 1
 fi
@@ -497,6 +508,10 @@ run_install_phase() {
   if [ -n "$TARGET_USER" ]; then
     TARGET_HOME="$(getent passwd "$TARGET_USER" | cut -d: -f6)"
     mkdir -p "${TARGET_HOME}/.config/cursor-deb-updater"
+    # sudo env_reset makes HOME=/root here; log install events under the
+    # desktop user so updater.log stays in one place.
+    CDU_CONFIG_DIR="${TARGET_HOME}/.config/cursor-deb-updater"
+    CDU_LOG="${CDU_CONFIG_DIR}/updater.log"
   fi
 
   CURSOR_CMD="$install_cursor_cmd"

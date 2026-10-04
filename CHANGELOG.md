@@ -2,7 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 0.1.5 — 2026-10-04
+
+- Fix: the root install re-exec under `sudo` could not find its helper libraries (`env_reset` sets `HOME=/root`), so app-grid launches with a pending update opened a terminal, failed instantly, and exited without starting Cursor. Helper lookup is now anchored to the script path (`<prefix>/bin/cursor-deb-updater` → `<prefix>/share/cursor-deb-updater`), with an optional `CURSOR_DEB_UPDATER_LIB_DIR` override.
+- Fix: `verify-cursor-deb-updater` reports the helper-lookup failure distinctly instead of blaming a stale sudoers path.
+- Change: the root install phase logs `install ok/fail` events under the desktop user's `~/.config/cursor-deb-updater/updater.log` instead of root's.
+- Test: `scripts/test/test-root-lib-resolution.sh` simulates the sudo `HOME=/root` re-exec (with a control case); wired into `ci-check.sh`.
 
 ## 0.1.4 — 2026-10-02
 

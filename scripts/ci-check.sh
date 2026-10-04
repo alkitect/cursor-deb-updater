@@ -203,4 +203,7 @@ printf '[Desktop Entry]\nExec=/usr/bin/true\n' >"${tmp}/.local/share/application
 test -f "${tmp}/.local/share/applications/cursor.desktop"
 test -x "${tmp}/.local/bin/cursor"
 
+# Regression: root re-exec under sudo env_reset (HOME=/root) still finds helpers.
+"${ROOT}/scripts/test/test-root-lib-resolution.sh"
+
 echo "ci-check: OK"
