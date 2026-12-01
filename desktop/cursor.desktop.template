@@ -1,7 +1,7 @@
 [Desktop Entry]
-Name=Cursor
-Comment=The AI Code Editor.
-GenericName=Text Editor
+Name=Grok Build
+Comment=The AI Code Editor (formerly Cursor)
+GenericName=Cursor
 Exec=@BIN@/cursor-deb-updater
 Icon=co.anysphere.cursor
 Type=Application
@@ -11,7 +11,7 @@ StartupWMClass=Cursor
 Categories=TextEditor;Development;IDE;
 MimeType=application/x-cursor-workspace;
 Actions=terminal-updates;silent-updates;new-empty-window;
-Keywords=cursor;
+Keywords=cursor;grok;build;grok build;ide;anysphere;
 
 [Desktop Action terminal-updates]
 Name=Show terminal for sudo prompts

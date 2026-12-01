@@ -23,7 +23,7 @@ case "$cmd" in
   terminal|silent)
     mkdir -p "$CFG_DIR"
     printf '%s\n' "$cmd" >"$UI_MODE_FILE"
-    echo "Cursor deb updater ui-mode: $cmd"
+    echo "Grok Build deb updater ui-mode: $cmd"
     ;;
   status)
     if [ -f "$UI_MODE_FILE" ]; then

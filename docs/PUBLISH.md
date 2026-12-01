@@ -21,7 +21,7 @@ git push origin main v0.1.5
 gh release create v0.1.5 --title "v0.1.5" --notes-file - <<'EOF'
 ## 0.1.5
 
-The root install re-exec now finds its helper libraries under `sudo` (`env_reset` sets `HOME=/root`), so app-grid launches with a pending update install and relaunch Cursor instead of opening a terminal that exits instantly. Install-phase events log to the desktop user's `~/.config/cursor-deb-updater/updater.log`.
+The root install re-exec now finds its helper libraries under `sudo` (`env_reset` sets `HOME=/root`), so app-grid launches with a pending update install and relaunch Grok Build instead of opening a terminal that exits instantly. Install-phase events log to the desktop user's `~/.config/cursor-deb-updater/updater.log`.
 EOF
 ```
 
@@ -31,14 +31,14 @@ Repo URL: `https://github.com/alkitect/cursor-deb-updater`
 
 | Field | Value |
 |-------|--------|
-| Description | Unofficial helper — update the official Cursor Linux .deb and relaunch via the desktop session (not affiliated with Anysphere) |
+| Description | Unofficial helper - update the official Grok Build (previously Cursor) Linux .deb and relaunch via the desktop session (not affiliated with Anysphere/SpaceXSI) |
 | Website | _(empty — tip via README Ko-fi badge)_ |
 | Topics | `cursor`, `linux`, `debian`, `ubuntu`, `deb`, `gnome`, `electron`, `updater` |
 
 ```bash
 gh repo create cursor-deb-updater --public --source=. --remote=origin
 gh repo edit alkitect/cursor-deb-updater \
-  --description "Unofficial helper — update the official Cursor Linux .deb and relaunch via the desktop session (not affiliated with Anysphere)" \
+  --description "Unofficial helper - update the official Grok Build (previously Cursor) Linux .deb and relaunch via the desktop session (not affiliated with Anysphere/SpaceXSI)" \
   --homepage "" \
   --add-topic cursor --add-topic linux --add-topic debian --add-topic ubuntu \
   --add-topic deb --add-topic gnome --add-topic electron --add-topic updater

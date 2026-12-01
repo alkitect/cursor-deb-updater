@@ -1,6 +1,6 @@
 # cursor-deb-updater
 
-Download the official Cursor Linux `.deb`, install it with apt/dpkg, and relaunch with your Wayland or X11 session environment.
+Download the official Grok Build (previously Cursor) Linux `.deb`, install it with apt/dpkg, and relaunch with your Wayland or X11 session environment.
 
 [Quick start](#quick-start) · [Releases](https://github.com/alkitect/cursor-deb-updater/releases) · [License](#license)
 
@@ -8,19 +8,21 @@ Latest release notes: [CHANGELOG.md](CHANGELOG.md) and [GitHub Releases](https:/
 
 ## What this does
 
-Cursor ships a Linux `.deb`. On recent builds the package postinst also configures Anysphere's APT repository (`downloads.cursor.com/aptrepo`), and the app tells you when a newer package is available via apt.
+Grok Build ships a Linux `.deb` (package and binary remain `cursor`). On recent builds the package postinst also configures Anysphere's APT repository (`downloads.cursor.com/aptrepo`), and the app tells you when a newer package is available via apt.
 
-This kit checks for updates on launch (or from a terminal), installs them, and relaunches Cursor the way the app menu would, forwarding your Wayland/X11 session environment.
+This kit checks for updates on launch (or from a terminal), installs them, and relaunches Grok Build the way the app menu would, forwarding your Wayland/X11 session environment.
 
 By default it compares the Cursor aptrepo Candidate with the download API and installs from whichever reports the newer version (apt on a tie). If aptrepo is missing, it uses the download API only.
 
 Safe by default: install does not enable passwordless sudo or replace your `cursor.desktop`. Run verify first; opt in to launcher integration or NOPASSWD only when you want them.
 
+With `--integrate-launcher`, the local `cursor.desktop` uses `Name=Grok Build` while staying findable as Cursor via `GenericName`, `Comment`, and `Keywords` (binary and `StartupWMClass` stay `cursor` / `Cursor`).
+
 ## Who this is for
 
-This is for Ubuntu/Debian users who already installed Cursor from the official `.deb` (cursor.com/download) and want a terminal or app-grid update path that relaunches with session DPI. GNOME on x64 is validated; arm64 is best-effort.
+This is for Ubuntu/Debian users who already installed Grok Build from the official `.deb` (cursor.com/download) and want a terminal or app-grid update path that relaunches with session DPI. GNOME on x64 is validated; arm64 is best-effort.
 
-It is not for AppImage, snap, or Flatpak installs; RPM/Fedora; an official Anysphere product; generic multi-app deb updaters; or linux-app-scale itself. You need the official Cursor `.deb` already on this machine.
+It is not for AppImage, snap, or Flatpak installs; RPM/Fedora; an official Anysphere product; generic multi-app deb updaters; or linux-app-scale itself. You need the official Grok Build `.deb` already on this machine.
 
 ## Quick start
 
@@ -30,7 +32,7 @@ Then: [Install](#install) → [Verify layout](#verify-layout) → [Dry-run / fir
 
 ### Install
 
-Needs: Linux with `curl` or `wget`, `sudo`, and the official Cursor `.deb`. Prefer a normal terminal (not from inside Cursor if you cannot afford closing all windows).
+Needs: Linux with `curl` or `wget`, `sudo`, and the official Grok Build `.deb`. Prefer a normal terminal (not from inside Grok Build if you cannot afford closing all windows).
 
 Stable path: clone or download a release tag from [Releases](https://github.com/alkitect/cursor-deb-updater/releases), then run the install script. Tip of the default branch is fine for contributors.
 
@@ -47,11 +49,11 @@ cd cursor-deb-updater
 verify-cursor-deb-updater
 ```
 
-Glue is installed when that exits 0. If it warns about packaging, install the official Cursor `.deb` first, or use `--strict` only when debugging.
+Glue is installed when that exits 0. If it warns about packaging, install the official Grok Build `.deb` first, or use `--strict` only when debugging.
 
 ### Dry-run / first update
 
-A real update runs `pkill -x cursor` before install, which closes every Cursor window. Preview first:
+A real update runs `pkill -x cursor` before install, which closes every Grok Build window. Preview first:
 
 ```bash
 cursor-deb-updater --dry-run
@@ -94,7 +96,7 @@ Tip jar for the next desktop fix. Or a coffee so the next script stays boring on
 # optional: --purge-config
 ```
 
-Removes glue binaries and an integrated desktop this tool created. The Cursor application stays installed.
+Removes glue binaries and an integrated desktop this tool created. The Grok Build application stays installed.
 
 ## Configure
 
@@ -114,7 +116,7 @@ cursor-deb-updater-ui terminal   # open a terminal when sudo needs a password
 cursor-deb-updater-ui status
 ```
 
-Desktop launches install the newer apt/API build before Cursor starts when passwordless sudo is configured (`--enable-passwordless-sudo` or `setup-passwordless-sudo.sh`). Without it, silent mode errors; terminal mode opens a window so sudo can prompt.
+Desktop launches install the newer apt/API build before Grok Build starts when passwordless sudo is configured (`--enable-passwordless-sudo` or `setup-passwordless-sudo.sh`). Without it, silent mode errors; terminal mode opens a window so sudo can prompt.
 
 Config file `~/.config/cursor-deb-updater/config`:
 
@@ -127,12 +129,12 @@ Re-running `install-to-local.sh` appends `UPDATE_CHANNEL=auto` if your older con
 
 ## Limits & safety
 
-This is not affiliated with Anysphere or Cursor. It does not relicense Cursor and does not vendor Cursor binaries.
+This is not affiliated with Anysphere, Cursor, or SpaceXSI. It does not relicense Grok Build and does not vendor its binaries.
 
 - Platform: official `.deb` on Debian/Ubuntu; packaging gate refuses snap/AppImage/Flatpak wrappers.
 - Kill-switch: uninstall glue; optionally `sudo rm /etc/sudoers.d/cursor-deb-updater`.
 - Defaults: compare aptrepo vs download API and install from the newer source; HTTPS allowlist on API download URLs; interactive sudo when NOPASSWD is absent.
-- Tradeoff: updates run `pkill -x cursor` before install (closes every Cursor window); apt metadata refresh can fail under PackageKit locks; API/CDN shape may change.
+- Tradeoff: updates run `pkill -x cursor` before install (closes every Grok Build window); apt metadata refresh can fail under PackageKit locks; API/CDN shape may change.
 - Optional: if a Chromium-flag launch wrapper exists next to the updater under `~/.local/bin`, relaunch uses it so host ozone flags still apply.
 - This GitHub repo is the release source for tagged releases. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

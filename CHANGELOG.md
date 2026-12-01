@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+- Docs/brand: desktop integrated launcher `Name=Grok Build` with Cursor still searchable (`GenericName`/`Comment`/`Keywords`; package/binary still `cursor`); user-facing updater messages and README follow the Cursor → Grok Build rename.
+
 ## 0.1.5 — 2026-10-04
 
 - Fix: the root install re-exec under `sudo` could not find its helper libraries (`env_reset` sets `HOME=/root`), so app-grid launches with a pending update opened a terminal, failed instantly, and exited without starting Cursor. Helper lookup is now anchored to the script path (`<prefix>/bin/cursor-deb-updater` → `<prefix>/share/cursor-deb-updater`), with an optional `CURSOR_DEB_UPDATER_LIB_DIR` override.

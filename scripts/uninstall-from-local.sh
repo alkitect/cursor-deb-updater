@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remove cursor-deb-updater glue; keep the Cursor .deb app.
+# Remove cursor-deb-updater glue; keep the Grok Build .deb app.
 # Usage: uninstall-from-local.sh [--purge-config]
 set -euo pipefail
 

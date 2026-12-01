@@ -26,7 +26,7 @@ cdu_err() {
 
 cdu_notify() {
   command -v notify-send >/dev/null 2>&1 || return 0
-  notify-send -i co.anysphere.cursor "Cursor Deb Updater" "$1" 2>/dev/null || true
+  notify-send -i co.anysphere.cursor "Grok Build Deb Updater" "$1" 2>/dev/null || true
 }
 
 cdu_interactive_tty() { [ -t 1 ] && [ "${CURSOR_UPDATE_VERBOSE:-0}" != 1 ]; }
@@ -231,7 +231,7 @@ cdu_resolve_update_channel() {
         printf '%s' apt
         return 0
       fi
-      cdu_err "UPDATE_CHANNEL=apt but Cursor aptrepo is not configured under /etc/apt/sources.list.d/"
+      cdu_err "UPDATE_CHANNEL=apt but Grok Build / Cursor aptrepo is not configured under /etc/apt/sources.list.d/"
       cdu_err "Install/repair the official .deb (postinst adds the repo) or set UPDATE_CHANNEL=api|auto."
       return 1
       ;;

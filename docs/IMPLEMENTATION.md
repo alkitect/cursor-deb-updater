@@ -1,12 +1,12 @@
 # Implementation notes
 
-Unofficial glue around the official Cursor Linux `.deb`. Not affiliated with Anysphere.
+Unofficial glue around the official Grok Build (previously Cursor) Linux `.deb`. Not affiliated with Anysphere or SpaceXSI.
 
 ## Phases
 
 ### Check (user)
 
-1. **Packaging gate** — resolve the real Cursor binary (`/usr/share/cursor/cursor` or `dpkg -L cursor` desktop `Exec=`). `dpkg -S` must report package `cursor`. Exit 2 for non-deb installs.
+1. **Packaging gate** — resolve the real Grok Build binary (`/usr/share/cursor/cursor` or `dpkg -L cursor` desktop `Exec=`). `dpkg -S` must report package `cursor`. Exit 2 for non-deb installs.
 2. **Resolve channel** — `UPDATE_CHANNEL` from config (`auto` | `apt` | `api`).
    - `apt` / `api`: force that source.
    - `auto` (default): probe aptrepo Candidate (when configured) and download API; pick the source with the newer normalized semver. Prefer apt when versions tie or only apt is known.
@@ -14,7 +14,7 @@ Unofficial glue around the official Cursor Linux `.deb`. Not affiliated with Any
 4. **Chosen source** — if Candidate/API version is not newer than installed (`cdu_semver_gt`), relaunch and exit 0.
 5. If update needed:
    - **TTY:** run root install via sudo (prompt or `sudo -n`).
-   - **Desktop (no TTY):** if `sudo -n` works for this script, install in place then relaunch. Otherwise open a terminal so sudo can prompt (install still completes before Cursor relaunches). If neither works, exit 1 with NOPASSWD instructions.
+   - **Desktop (no TTY):** if `sudo -n` works for this script, install in place then relaunch. Otherwise open a terminal so sudo can prompt (install still completes before Grok Build relaunches). If neither works, exit 1 with NOPASSWD instructions.
 
 ### Install (root, `--install`)
 
@@ -47,7 +47,7 @@ Exit 2 = install succeeded but launch verification failed.
 
 | Flag | Effect |
 |------|--------|
-| `--integrate-launcher` | Generate `~/.local/share/applications/cursor.desktop` from template; marker `integrated-desktop` |
+| `--integrate-launcher` | Generate `~/.local/share/applications/cursor.desktop` from template (`Name=Grok Build`; binary/`StartupWMClass` stay `cursor`/`Cursor`); marker `integrated-desktop` |
 | `--integrate-launcher --force` | Backup foreign desktop to `.bak.<timestamp>` first |
 | `--enable-passwordless-sudo` | Install sudoers drop-in via `setup-passwordless-sudo.sh` |
 | `--dry-run` | Print/update path without pkill, download, dpkg/apt upgrade, or relaunch |
@@ -68,7 +68,7 @@ Config (`~/.config/cursor-deb-updater/config`):
 
 ## Test mode
 
-`CURSOR_DEB_UPDATER_TEST_MODE=1` with stub `cursor` and mock `dpkg` on PATH powers `./scripts/ci-check.sh` without network or a real Cursor install.
+`CURSOR_DEB_UPDATER_TEST_MODE=1` with stub `cursor` and mock `dpkg` on PATH powers `./scripts/ci-check.sh` without network or a real Grok Build install.
 
 `scripts/test/test-root-lib-resolution.sh` covers the sudo re-exec case: installs the glue into a temp `<prefix>/{bin,share}` layout and runs `--verify-sudo` with `HOME` pointing at an empty home, asserting the path-anchored helper lookup succeeds (plus a control case that must fail).
 

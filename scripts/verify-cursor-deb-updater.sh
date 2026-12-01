@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verify installed cursor-deb-updater glue (no network; no real Cursor required).
+# Verify installed cursor-deb-updater glue (no network; no real Grok Build required).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -106,7 +106,7 @@ if [[ "${cdu_gate_rc}" -eq 0 ]]; then
   :
 else
   if [[ "${cdu_gate_rc}" -eq 2 ]]; then
-    warn "packaging gate: official Cursor .deb not detected on this machine"
+    warn "packaging gate: official Grok Build .deb not detected on this machine"
     [[ "${STRICT}" -eq 1 ]] && fail "packaging gate failed (--strict)"
   else
     fail "packaging gate check failed unexpectedly (exit ${cdu_gate_rc})"

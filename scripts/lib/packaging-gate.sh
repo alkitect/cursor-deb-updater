@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Packaging gate: official Cursor .deb only (sourced).
+# Packaging gate: official Grok Build (previously Cursor) .deb only (sourced).
 set -euo pipefail
 
 cdu_resolve_real_cursor_binary() {
@@ -43,7 +43,7 @@ cdu_packaging_gate() {
   fi
 
   if ! real_bin="$(cdu_resolve_real_cursor_binary)"; then
-    cdu_err "Packaging gate: Cursor .deb binary not found (install official .deb first)."
+    cdu_err "Packaging gate: Grok Build .deb binary not found (install official .deb first)."
     return 2
   fi
 
@@ -51,7 +51,7 @@ cdu_packaging_gate() {
   pkg="${owner%%:*}"
   if [ "$pkg" != "cursor" ]; then
     cdu_err "Packaging gate: ${real_bin} is not owned by deb package 'cursor' (got: ${pkg:-unknown})."
-    cdu_err "This tool supports the official Cursor Linux .deb only (not AppImage/snap/Flatpak wrappers)."
+    cdu_err "This tool supports the official Grok Build Linux .deb only (not AppImage/snap/Flatpak wrappers)."
     return 2
   fi
   return 0

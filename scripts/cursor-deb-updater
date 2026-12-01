@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Unofficial helper: update the official Cursor Linux .deb and relaunch via the desktop session.
+# Unofficial helper: update the official Grok Build (previously Cursor) Linux .deb and relaunch via the desktop session.
 set -euo pipefail
 
 SCRIPT_PATH="$(readlink -f "$0" 2>/dev/null || realpath "$0" 2>/dev/null || echo "$0")"
@@ -92,7 +92,7 @@ auto_close_terminal() {
   [ "$sec" = 0 ] && return 0
   printf '\n'
   if [ "$CU_LAUNCH_OK" = 0 ]; then
-    cdu_err "Cursor did not start successfully."
+    cdu_err "Grok Build did not start successfully."
     read -r -p "[cursor-deb-updater] Press Enter to close…" _ || true
     return 0
   fi
@@ -342,7 +342,7 @@ launch_cursor_with_log() {
       _launch_nohup_logged "$launch_log" "$run_as_user" "$binary"
     fi
   else
-    cdu_err "Cannot launch Cursor (no desktop entry or binary)."
+    cdu_err "Cannot launch Grok Build (no desktop entry or binary)."
     return 1
   fi
 
@@ -353,7 +353,7 @@ launch_cursor_with_log() {
   CU_LAUNCH_OK=0
   cdu_log_event launch fail "${run_as_user:-$(id -un)}"
   if cdu_interactive_tty; then
-    cdu_err "Cursor did not start — see ${launch_log}"
+    cdu_err "Grok Build did not start — see ${launch_log}"
     tail -n 5 "$launch_log" >&2 2>/dev/null || true
   fi
   return 1
@@ -440,7 +440,7 @@ install_cursor_via_apt() {
     return 0
   fi
 
-  cdu_msg "Refreshing apt metadata (Cursor aptrepo) …"
+  cdu_msg "Refreshing apt metadata (Grok Build / Cursor aptrepo) …"
   if ! apt-get update >/dev/null 2>&1; then
     cdu_err "apt-get update failed (PackageKit lock or network?). Retry later."
     cdu_log_event install fail apt-update
@@ -461,7 +461,7 @@ install_cursor_via_apt() {
   fi
 
   cdu_msg "Updating via apt ${inst} → ${cand} …"
-  cdu_msg "Closing Cursor before install …"
+  cdu_msg "Closing Grok Build before install …"
   pkill -x cursor 2>/dev/null || true
   sleep 3
 
@@ -555,7 +555,7 @@ run_install_phase() {
         rm -f "$TMP_DEB"
         return 1
       fi
-      cdu_msg "Closing Cursor before install …"
+      cdu_msg "Closing Grok Build before install …"
       pkill -x cursor 2>/dev/null || true
       sleep 3
       if ! install_cursor_deb "$TMP_DEB"; then
@@ -602,7 +602,7 @@ launch_updater_terminal() {
 run_update_in_place() {
   local _st
   if cdu_silent_enabled && ! [ -t 1 ]; then
-    cdu_notify "Updating Cursor to ${latest_version:-unknown}…"
+    cdu_notify "Updating Grok Build to ${latest_version:-unknown}…"
   fi
   set +e
   cu_sudo_installer "$SCRIPT_PATH" --install \
@@ -614,7 +614,7 @@ run_update_in_place() {
   set -e
   [ "$_st" -eq 2 ] && CU_LAUNCH_OK=0
   if [ "$_st" -eq 0 ]; then
-    cdu_notify "Cursor updated to ${latest_version:-latest}."
+    cdu_notify "Grok Build updated to ${latest_version:-latest}."
   else
     cdu_err "Update failed (exit $_st)."
   fi
@@ -703,7 +703,7 @@ if [ "$probe_apt" -eq 1 ]; then
       cdu_verbose "Could not read apt-cache policy for cursor."
     fi
   elif [ "$channel_pref" = apt ]; then
-    cdu_err "UPDATE_CHANNEL=apt but Cursor aptrepo is not configured."
+    cdu_err "UPDATE_CHANNEL=apt but Grok Build / Cursor aptrepo is not configured."
     exit 2
   fi
 fi
@@ -745,7 +745,7 @@ case "$channel_pref" in
         cdu_msg "[dry-run] Could not compare apt/API versions (apt=${apt_cand:-none} api=${api_version:-none})."
         exit 0
       fi
-      cdu_msg "Could not check for updates; starting Cursor."
+      cdu_msg "Could not check for updates; starting Grok Build."
       launch_cursor_like_desktop || true
       auto_close_terminal
       exit 0
@@ -779,7 +779,7 @@ if [ "$DRY_RUN" -eq 1 ]; then
 fi
 
 if [ -z "$latest_norm" ] || [ "$latest_norm" = "unknown" ]; then
-  cdu_msg "Could not check for updates; starting Cursor."
+  cdu_msg "Could not check for updates; starting Grok Build."
   launch_cursor_like_desktop || true
   auto_close_terminal
   exit 0
@@ -799,7 +799,7 @@ cdu_msg "Update available (${installed_version_normalized:-$installed_version} �
 if ! [ -t 1 ]; then
   # Desktop entry: install latest before relaunch.
   # Prefer in-place when passwordless sudo matches this binary; else open a
-  # terminal so sudo can prompt (still installs before Cursor starts).
+  # terminal so sudo can prompt (still installs before Grok Build starts).
   if verify_installer_sudo; then
     run_update_in_place
   fi
@@ -807,7 +807,7 @@ if ! [ -t 1 ]; then
     cdu_err "Could not open a terminal for update, and passwordless sudo is unavailable."
     cdu_err "Enable passwordless sudo for this binary, then relaunch from the app grid:"
     cdu_err "  ${HOME}/.local/bin/setup-passwordless-sudo.sh"
-    cdu_notify "Cursor update needs sudo (see updater.log)."
+    cdu_notify "Grok Build update needs sudo (see updater.log)."
     exit 1
   }
   exit 0
