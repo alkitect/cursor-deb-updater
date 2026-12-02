@@ -140,8 +140,10 @@ rm -f "${tmp}/.local/share/applications/cursor.desktop"
 test -f "${tmp}/.local/share/applications/cursor.desktop"
 test -f "${tmp}/.config/cursor-deb-updater/integrated-desktop"
 grep -q 'cursor-deb-updater' "${tmp}/.local/share/applications/cursor.desktop"
-grep -q '/usr/share/cursor/cursor --new-window' "${tmp}/.local/share/applications/cursor.desktop"
+grep -q '/usr/bin/cursor --new-window' "${tmp}/.local/share/applications/cursor.desktop"
 ! grep -q 'cursor-managed' "${tmp}/.local/share/applications/cursor.desktop"
+grep -q 'Prefer host Chromium-flag wrapper when present' "${ROOT}/scripts/cursor-deb-updater" \
+  || { echo "ci-check: missing managed-wrapper relaunch preference" >&2; exit 1; }
 
 grep -q 'cdu_resolve_update_channel' "${ROOT}/scripts/lib/common.sh" \
   || { echo "ci-check: missing apt channel resolver" >&2; exit 1; }

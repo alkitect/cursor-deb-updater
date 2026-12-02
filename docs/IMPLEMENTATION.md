@@ -31,7 +31,7 @@ Receives session env vars, optional pre-resolved deb URL (arg 11), and channel (
 1. Re-check versions; skip download if already matched.
 2. Download `.deb`; re-validate **final** URL after redirects.
 3. `pkill -x cursor`, wait, then `apt-get install` (TTY) or `dpkg -i` + `apt-get -f`.
-4. Relaunch as desktop user: if local desktop `Exec=` is this updater, launch `/usr/share/cursor/cursor` directly (avoid `gio launch` recursion), preferring an optional Chromium-flag wrapper in the desktop user's `~/.local/bin` when present; else prefer `gio launch` / `gtk-launch` with forwarded session env.
+4. Relaunch as desktop user: if local desktop `Exec=` is this updater, prefer an optional Chromium-flag wrapper in the desktop user's `~/.local/bin` (HiDPI / ozone for Agents chrome), else `/usr/bin/cursor` / `/usr/share/cursor/bin/cursor`, else the bare Electron binary (avoid `gio launch` recursion); otherwise prefer `gio launch` / `gtk-launch` with forwarded session env.
 
 Exit 2 = install succeeded but launch verification failed.
 

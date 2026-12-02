@@ -318,7 +318,16 @@ launch_cursor_with_log() {
   binary="$(cdu_resolve_real_cursor_binary 2>/dev/null || true)"
   [ -z "$binary" ] && binary="$CURSOR_BINARY_PATH"
 
-  # Prefer host cursor-managed wrapper (ozone / Chromium flags) when present.
+  # Prefer host Chromium-flag wrapper when present (HiDPI / ozone). Agents
+  # chrome ignores editor zoom; bare CLI alone stays at monitor scale 1.0.
+  # Fall back to packaged CLI, then the Electron binary.
+  cli=""
+  for candidate in /usr/bin/cursor /usr/share/cursor/bin/cursor; do
+    if [ -x "$candidate" ]; then
+      cli="$candidate"
+      break
+    fi
+  done
   managed="${home}/.local/bin/cursor-managed"
   if [ ! -x "$managed" ]; then
     managed=""
@@ -327,6 +336,8 @@ launch_cursor_with_log() {
   if [ -n "$desktop" ] && desktop_main_exec_is_updater "$desktop"; then
     if [ -n "$managed" ]; then
       _launch_nohup_logged "$launch_log" "$run_as_user" "$managed" "$binary"
+    elif [ -n "$cli" ]; then
+      _launch_nohup_logged "$launch_log" "$run_as_user" "$cli"
     else
       _launch_nohup_logged "$launch_log" "$run_as_user" "$binary"
     fi
@@ -335,12 +346,12 @@ launch_cursor_with_log() {
   elif [ -n "$desktop" ] && [ -n "$GTK_LAUNCH_BIN" ]; then
     app_id="$(basename "$desktop" .desktop)"
     _launch_nohup_logged "$launch_log" "$run_as_user" "$GTK_LAUNCH_BIN" "$app_id"
+  elif [ -n "$managed" ] && [ -x "$binary" ]; then
+    _launch_nohup_logged "$launch_log" "$run_as_user" "$managed" "$binary"
+  elif [ -n "$cli" ]; then
+    _launch_nohup_logged "$launch_log" "$run_as_user" "$cli"
   elif [ -x "$binary" ]; then
-    if [ -n "$managed" ]; then
-      _launch_nohup_logged "$launch_log" "$run_as_user" "$managed" "$binary"
-    else
-      _launch_nohup_logged "$launch_log" "$run_as_user" "$binary"
-    fi
+    _launch_nohup_logged "$launch_log" "$run_as_user" "$binary"
   else
     cdu_err "Cannot launch Grok Build (no desktop entry or binary)."
     return 1

@@ -2,8 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 0.1.6 — 2026-12-02
 
+- Fix: app-grid relaunch prefers a host Chromium-flag wrapper when present (needed for Agents chrome HiDPI); otherwise falls back to `/usr/bin/cursor`, then the Electron binary.
+- Fix: integrated desktop "New Empty Window" action uses `/usr/bin/cursor --new-window` in the stock template (hosts with a flag wrapper may re-wrap that action locally).
 - Docs/brand: desktop integrated launcher `Name=Grok Build` with Cursor still searchable (`GenericName`/`Comment`/`Keywords`; package/binary still `cursor`); user-facing updater messages and README follow the Cursor → Grok Build rename.
 
 ## 0.1.5 — 2026-10-04
@@ -38,8 +40,3 @@ All notable changes to this project will be documented in this file.
 ## 0.1.0
 
 - Initial public release: unofficial Cursor Linux `.deb` update glue
-- Interactive sudo by default; optional passwordless sudo drop-in
-- HTTPS download allowlist with post-redirect validation
-- Packaging gate for official `cursor` deb package only
-- Optional integrated `cursor.desktop` launcher with ui-mode SSOT
-- CI smoke ladder with stub cursor and mock dpkg; `verify-cursor-deb-updater` exits 0 without host Cursor

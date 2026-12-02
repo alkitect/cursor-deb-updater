@@ -23,5 +23,5 @@ Exec=@BIN@/cursor-deb-updater-ui silent
 
 [Desktop Action new-empty-window]
 Name=New Empty Window
-Exec=/usr/share/cursor/cursor --new-window %F
+Exec=/usr/bin/cursor --new-window %F
 Icon=co.anysphere.cursor

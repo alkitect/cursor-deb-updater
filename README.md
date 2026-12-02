@@ -135,7 +135,7 @@ This is not affiliated with Anysphere, Cursor, or SpaceXSI. It does not relicens
 - Kill-switch: uninstall glue; optionally `sudo rm /etc/sudoers.d/cursor-deb-updater`.
 - Defaults: compare aptrepo vs download API and install from the newer source; HTTPS allowlist on API download URLs; interactive sudo when NOPASSWD is absent.
 - Tradeoff: updates run `pkill -x cursor` before install (closes every Grok Build window); apt metadata refresh can fail under PackageKit locks; API/CDN shape may change.
-- Optional: if a Chromium-flag launch wrapper exists next to the updater under `~/.local/bin`, relaunch uses it so host ozone flags still apply.
+- Relaunch prefers an optional Chromium-flag wrapper under `~/.local/bin` when present (HiDPI / ozone for Agents chrome). Otherwise it uses `/usr/bin/cursor`, then the Electron binary.
 - This GitHub repo is the release source for tagged releases. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License

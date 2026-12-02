@@ -6,9 +6,9 @@ README variant: D
 
 First public tag: v0.1.0
 
-Current tag: **v0.1.5**
+Current tag: **v0.1.6**
 
-Latest tag: **v0.1.5** (root re-exec finds helpers under sudo env_reset; install-phase logs to the desktop user)
+Latest tag: **v0.1.6** (relaunch prefers host Chromium-flag wrapper for Agents HiDPI; New Empty Window via `/usr/bin/cursor`; Grok Build brand on launcher)
 
 **v0.1.0 scope:** glue + CI green + verify exits 0 in stub environment. **Not** a production soak for “DPI matches app menu after real update” — target that for **v1.0.0** on a machine with the official `.deb`.
 
@@ -16,12 +16,12 @@ Never copy another alkitect repo’s tag. Do not use `RC-BEFORE-1.0` unless inte
 
 ```bash
 ./scripts/ci-check.sh
-git tag -a v0.1.5 -m "v0.1.5"
-git push origin main v0.1.5
-gh release create v0.1.5 --title "v0.1.5" --notes-file - <<'EOF'
-## 0.1.5
+git tag -a v0.1.6 -m "v0.1.6"
+git push origin main v0.1.6
+gh release create v0.1.6 --title "v0.1.6" --notes-file - <<'EOF'
+## 0.1.6
 
-The root install re-exec now finds its helper libraries under `sudo` (`env_reset` sets `HOME=/root`), so app-grid launches with a pending update install and relaunch Grok Build instead of opening a terminal that exits instantly. Install-phase events log to the desktop user's `~/.config/cursor-deb-updater/updater.log`.
+App-grid relaunch prefers a host Chromium-flag wrapper when present (Agents chrome HiDPI), otherwise `/usr/bin/cursor`. Integrated New Empty Window uses `/usr/bin/cursor --new-window`. Launcher Name is Grok Build while Cursor remains searchable.
 EOF
 ```
 
@@ -52,7 +52,7 @@ After GitHub is live:
 
 ```bash
 cd /path/to/Linux
-git submodule add -b v0.1.5 https://github.com/alkitect/cursor-deb-updater.git public/cursor-deb-updater
+git submodule add -b v0.1.6 https://github.com/alkitect/cursor-deb-updater.git public/cursor-deb-updater
 ```
 
-Pin submodule gitlink to tag `v0.1.5`, not `main`.
+Pin submodule gitlink to tag `v0.1.6`, not `main`.
