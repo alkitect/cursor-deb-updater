@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.7 — 2026-12-02
+
+- Docs: lock GitHub repo id as `alkitect/cursor-deb-updater` (no `grok-build-*` rename); brand text stays Grok Build while package/CLI ids remain `cursor` / `cursor-deb-updater`.
+
 ## 0.1.6 — 2026-12-02
 
 - Fix: app-grid relaunch prefers a host Chromium-flag wrapper when present (needed for Agents chrome HiDPI); otherwise falls back to `/usr/bin/cursor`, then the Electron binary.
